@@ -10,3 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0) a
 - Removed deprecated (unused) Babel plugins
 - Replaced ESLint deprecated release
 - Renamed Babel config to recommended
+
+## [1.4.1] - 2026-12-19
+
+- Upgraded outdated NPM packages / NPM security updates

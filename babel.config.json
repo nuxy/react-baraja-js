@@ -15,8 +15,5 @@
         "loose": true
       }
     ]
-  ],
-  "plugins": [
-    "@babel/plugin-syntax-dynamic-import"
   ]
 }

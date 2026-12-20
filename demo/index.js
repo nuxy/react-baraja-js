@@ -1,5 +1,5 @@
-import React    from 'react';
-import ReactDOM from 'react-dom';
+import {Fragment, useState} from 'react';
+import {createRoot} from 'react-dom/client';
 import BarajaJS from '../dist/react-baraja';
 
 /* eslint-disable max-len */
@@ -70,22 +70,12 @@ const cards = [
 ];
 /* eslint-enable max-len */
 
-class Demo extends React.Component {
-  constructor(props) {
-    super(props);
-
-    this.state = {
-      add: null,
-      fan: {},
-      last: false,
-      next: false,
-      close: false
-    };
-  }
+const Demo = function() {
+  const [options, setOptions, add, close, last, next] = useState(false);
 
   // Fan right
-  fanEvent() {
-    this.setState({
+  const fan1Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -98,11 +88,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Fan left
-  fan2Event() {
-    this.setState({
+  const fan2Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -115,11 +105,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Fan right (asym.)
-  fan3Event() {
-    this.setState({
+  const fan3Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -134,11 +124,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Fan left (asym.)
-  fan4Event() {
-    this.setState({
+  const fan4Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -153,11 +143,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Rotated spread (horizontal)
-  fan5Event() {
-    this.setState({
+  const fan5Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -169,11 +159,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Rotated spread (vertical)
-  fan6Event() {
-    this.setState({
+  const fan6Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -186,11 +176,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Linear spread right
-  fan7Event() {
-    this.setState({
+  const fan7Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -204,11 +194,11 @@ class Demo extends React.Component {
         center: false
       }
     });
-  }
+  };
 
   // Linear spread left
-  fan8Event() {
-    this.setState({
+  const fan8Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -222,11 +212,11 @@ class Demo extends React.Component {
         center: false
       }
     });
-  }
+  };
 
   // Linear spread right (irregular)
-  fan9Event() {
-    this.setState({
+  const fan9Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -241,11 +231,11 @@ class Demo extends React.Component {
         scatter: true
       }
     });
-  }
+  };
 
   // Linear spread left (irregular)
-  fan10Event() {
-    this.setState({
+  const fan10Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -260,11 +250,11 @@ class Demo extends React.Component {
         scatter: true
       }
     });
-  }
+  };
 
   // Other 1
-  fanOther1Event() {
-    this.setState({
+  const fanOther1Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -277,11 +267,11 @@ class Demo extends React.Component {
         center: false
       }
     });
-  }
+  };
 
   // Other 2
-  fanOther2Event() {
-    this.setState({
+  const fanOther2Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -294,11 +284,11 @@ class Demo extends React.Component {
         center: false
       }
     });
-  }
+  };
 
   // Other 3
-  fanOther3Event() {
-    this.setState({
+  const fanOther3Event = () => {
+    setOptions({
       fan: {
         direction: 'left',
         easing: 'ease-out',
@@ -311,11 +301,11 @@ class Demo extends React.Component {
         center: true
       }
     });
-  }
+  };
 
   // Other 4
-  fanOther4Event() {
-    this.setState({
+  const fanOther4Event = () => {
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -331,9 +321,9 @@ class Demo extends React.Component {
         scatter: true
       }
     });
-  }
+  };
 
-  addEvent() {
+  const addEvent = () => {
     let html = '';
 
     cards.forEach(({imageSrc, title, details, addItems}) => {
@@ -348,124 +338,115 @@ class Demo extends React.Component {
       }
     });
 
-    this.setState({
-      add: html
-    });
-  }
+    setOptions({add: html});
+  };
 
-  closeEvent() {
-    this.setState({
-      close: !this.state.close
-    });
-  }
+  const closeEvent = () => {
+    setOptions({close: !close});
+  };
 
-  lastEvent() {
-    this.setState({
-      last: !this.state.last
-    });
-  }
+  const lastEvent = () => {
+    setOptions({last: !last});
+  };
 
-  nextEvent() {
-    this.setState({
-      next: !this.state.next
-    });
-  }
+  const nextEvent = () => {
+    setOptions({next: !next});
+  };
 
-  render() {
-    return (
-      <React.Fragment>
-        <nav className="actions">
-          <span id="nav-fan" onClick={() => this.fanEvent()}>
-            Fan right
-          </span>
+  return (
+    <Fragment>
+      <nav className="actions">
+        <span id="nav-fan" onClick={fan1Event}>
+          Fan right
+        </span>
 
-          <span id="nav-fan2" onClick={() => this.fan2Event()}>
-            Fan left
-          </span>
+        <span id="nav-fan2" onClick={fan2Event}>
+          Fan left
+        </span>
 
-          <span id="nav-fan3" onClick={() => this.fan3Event()}>
-            Fan right (asym.)
-          </span>
+        <span id="nav-fan3" onClick={fan3Event}>
+          Fan right (asym.)
+        </span>
 
-          <span id="nav-fan4" onClick={() => this.fan4Event()}>
-            Fan left (asym.)
-          </span>
+        <span id="nav-fan4" onClick={fan4Event}>
+          Fan left (asym.)
+        </span>
 
-          <span id="nav-fan5" onClick={() => this.fan5Event()}>
-            Rotated spread (horizontal)
-          </span>
+        <span id="nav-fan5" onClick={fan5Event}>
+          Rotated spread (horizontal)
+        </span>
 
-          <span id="nav-fan6" onClick={() => this.fan6Event()}>
-            Rotated spread (vertical)
-          </span>
+        <span id="nav-fan6" onClick={fan6Event}>
+          Rotated spread (vertical)
+        </span>
 
-          <span id="nav-fan7" onClick={() => this.fan7Event()}>
-            Linear spread right
-          </span>
+        <span id="nav-fan7" onClick={fan7Event}>
+          Linear spread right
+        </span>
 
-          <span id="nav-fan8" onClick={() => this.fan8Event()}>
-            Linear spread left
-          </span>
+        <span id="nav-fan8" onClick={fan8Event}>
+          Linear spread left
+        </span>
 
-          <span id="nav-fan9" onClick={() => this.fan9Event()}>
-            Linear spread right (irregular)
-          </span>
+        <span id="nav-fan9" onClick={fan9Event}>
+          Linear spread right (irregular)
+        </span>
 
-          <span id="nav-fan10" onClick={() => this.fan10Event()}>
-            Linear spread left (irregular)
-          </span>
+        <span id="nav-fan10" onClick={fan10Event}>
+          Linear spread left (irregular)
+        </span>
 
-          <span id="nav-fanOther1" onClick={() => this.fanOther1Event()}>
-            other
-          </span>
+        <span id="nav-fanOther1" onClick={fanOther1Event}>
+          other
+        </span>
 
-          <span id="nav-fanOther2" onClick={() => this.fanOther2Event()}>
-            other
-          </span>
+        <span id="nav-fanOther2" onClick={fanOther2Event}>
+          other
+        </span>
 
-          <span id="nav-fanOther3" onClick={() => this.fanOther3Event()}>
-            other
-          </span>
+        <span id="nav-fanOther3" onClick={fanOther3Event}>
+          other
+        </span>
 
-          <span id="nav-fanOther4" onClick={() => this.fanOther4Event()}>
-            other...
-          </span>
+        <span id="nav-fanOther4" onClick={fanOther4Event}>
+          other...
+        </span>
 
-          <span id="add" onClick={() => this.addEvent()}>
-            Add items
-          </span>
-        </nav>
+        <span id="add" onClick={addEvent}>
+          Add items
+        </span>
+      </nav>
 
-        <div className="baraja-demo">
-          <BarajaJS id="baraja-el" {...this.state}>
-            {cards.map(({imageSrc, title, details}, index) => {
-              return (
-                <React.Fragment key={index}>
-                  <img src={imageSrc} alt={title} />
-                  <h4>{title}</h4>
-                  <p>{details}</p>
-                </React.Fragment>
-              );
-            })}
-          </BarajaJS>
-        </div>
+      <div className="baraja-demo">
+        <BarajaJS id="baraja-el" {...options}>
+          {cards.map(({imageSrc, title, details}, index) => {
+            return (
+              <Fragment key={index}>
+                <img src={imageSrc} alt={title} />
+                <h4>{title}</h4>
+                <p>{details}</p>
+              </Fragment>
+            );
+          })}
+        </BarajaJS>
+      </div>
 
-        <nav className="actions light">
-          <span id="nav-prev" onClick={() => this.lastEvent()}>
-            &lt;
-          </span>
+      <nav className="actions light">
+        <span id="nav-prev" onClick={lastEvent}>
+          &lt;
+        </span>
 
-          <span id="nav-next" onClick={() => this.nextEvent()}>
-            &gt;
-          </span>
+        <span id="nav-next" onClick={nextEvent}>
+          &gt;
+        </span>
 
-          <span id="close" onClick={() => this.closeEvent()}>
-            close
-          </span>
-        </nav>
-      </React.Fragment>
-    );
-  }
+        <span id="close" onClick={closeEvent}>
+          close
+        </span>
+      </nav>
+    </Fragment>
+  );
 }
 
-ReactDOM.render(<Demo />, document.getElementById('main'));
+const root = createRoot(document.getElementById('main'));
+root.render(<Demo />);

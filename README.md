@@ -23,7 +23,7 @@ Add to an existing [React](https://reactjs.org) project using [YARN](https://yar
 ## Usage
 
 ```javascript
-import React    from 'react';
+import {Fragment, useState} from 'react';
 import BarajaJS from 'react-baraja-js'; // or '../dist/react-baraja-js';
 
 const cards = [
@@ -51,18 +51,12 @@ const cards = [
   // add more cards ...
 ]
 
-export default class Demo extends React.Component {
-  constructor() {
-    super();
-
-    this.state = {
-      fan: {}
-    };
-  }
+export default function Demo() {
+  const [options, setOptions] = useState(false);
 
   // Fan right
   fanEvent() {
-    this.setState({
+    setOptions({
       fan: {
         direction: 'right',
         easing: 'ease-out',
@@ -77,25 +71,23 @@ export default class Demo extends React.Component {
     });
   }
 
-  render() {
-    return (
-      <React.Fragment>
-        <BarajaJS fan={fan}>
-          {cards.map(({imageSrc, title, details}, index) => {
-            return (
-              <React.Fragment key={index}>
-                <img src={imageSrc} alt={title} />
-                <h4>{title}</h4>
-                <p>{details}</p>
-              </React.Fragment>
-            );
-          })}
-        </BarajaJS>
+  return (
+    <Fragment>
+      <BarajaJS {...options}>
+        {cards.map(({imageSrc, title, details}, index) => {
+          return (
+            <Fragment key={index}>
+              <img src={imageSrc} alt={title} />
+              <h4>{title}</h4>
+              <p>{details}</p>
+            </Fragment>
+          );
+        })}
+      </BarajaJS>
 
-        <button id="fan-button" onClick={() => this.fanEvent()}>Fan right</button>
-      </React.Fragment>
-    );
-  }
+      <button id="fan-button" onClick={fanEvent}>Fan right</button>
+    </Fragment>
+  );
 };
 ```
 
